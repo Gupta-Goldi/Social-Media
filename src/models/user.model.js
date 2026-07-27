@@ -1,0 +1,10 @@
+
+import mongoose from 'mongoose';
+export default mongoose.model('User', new mongoose.Schema({
+  name: String,
+  email: { type: String, unique: true },
+  password: { type: String, select: false },
+  gender: String,
+  avatar: String,
+  tokens: [String]
+}, { timestamps: true }));
